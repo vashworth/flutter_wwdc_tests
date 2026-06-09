@@ -64,7 +64,9 @@ String? resolveDeveloperDir(String? path) {
 
 /// Runs the help command for a tool and captures its combined stdout and stderr.
 Future<String> getHelpOutput(String? developerDir, XcodeTool tool) async {
-  final env = developerDir != null ? {'DEVELOPER_DIR': developerDir} : <String, String>{};
+  final env = developerDir != null
+      ? {'DEVELOPER_DIR': developerDir}
+      : <String, String>{};
   try {
     final result = await Process.run(
       tool.executable,
@@ -74,6 +76,25 @@ Future<String> getHelpOutput(String? developerDir, XcodeTool tool) async {
     return '${result.stdout}${result.stderr}';
   } catch (e) {
     return 'Error running ${tool.executable} ${tool.arguments.join(' ')}: $e';
+  }
+}
+
+Future<String> getXcodeVersion(String? developerDir) async {
+  final env = developerDir != null
+      ? {'DEVELOPER_DIR': developerDir}
+      : <String, String>{};
+  try {
+    final result = await Process.run('xcodebuild', [
+      '-version',
+    ], environment: env);
+    return result.stdout
+        .toString()
+        .trim()
+        .replaceAll('Xcode ', '')
+        .replaceAll('Build version ', '')
+        .replaceAll('\n', '-');
+  } catch (e) {
+    return 'Error running xcodebuild -version: $e';
   }
 }
 
@@ -89,7 +110,9 @@ List<DiffResult> computeDiff(List<String> oldLines, List<String> newLines) {
       if (oldLines[i - 1] == newLines[j - 1]) {
         lcs[i][j] = lcs[i - 1][j - 1] + 1;
       } else {
-        lcs[i][j] = lcs[i - 1][j] > lcs[i][j - 1] ? lcs[i - 1][j] : lcs[i][j - 1];
+        lcs[i][j] = lcs[i - 1][j] > lcs[i][j - 1]
+            ? lcs[i - 1][j]
+            : lcs[i][j - 1];
       }
     }
   }
@@ -100,7 +123,14 @@ List<DiffResult> computeDiff(List<String> oldLines, List<String> newLines) {
 
   while (i > 0 || j > 0) {
     if (i > 0 && j > 0 && oldLines[i - 1] == newLines[j - 1]) {
-      diff.add(DiffResult(DiffType.unchanged, oldLines[i - 1], oldLineNum: i, newLineNum: j));
+      diff.add(
+        DiffResult(
+          DiffType.unchanged,
+          oldLines[i - 1],
+          oldLineNum: i,
+          newLineNum: j,
+        ),
+      );
       i--;
       j--;
     } else if (j > 0 && (i == 0 || lcs[i][j - 1] >= lcs[i - 1][j])) {
@@ -174,7 +204,12 @@ String formatUnifiedDiff(List<DiffResult> diffs, {int contextSize = 3}) {
       }
     }
 
-    buffer.writeln(colorize('@@ -${oldStart ?? 0},$oldLength +${newStart ?? 0},$newLength @@', ansiCyan));
+    buffer.writeln(
+      colorize(
+        '@@ -${oldStart ?? 0},$oldLength +${newStart ?? 0},$newLength @@',
+        ansiCyan,
+      ),
+    );
 
     for (int i = contextStart; i <= contextEnd; i++) {
       final d = diffs[i];
@@ -200,8 +235,15 @@ Future<void> runXcodeDiff({
   required bool verbose,
 }) async {
   if (oldPath == null && newPath == null) {
-    stdout.writeln(colorize('Error: You must specify at least one Xcode path using --old or --new.', ansiRed));
-    stdout.writeln('Example: dart flutter_wwdc_tests.dart diff --old /Applications/Xcode_15.4.app');
+    stdout.writeln(
+      colorize(
+        'Error: You must specify at least one Xcode path using --old or --new.',
+        ansiRed,
+      ),
+    );
+    stdout.writeln(
+      'Example: dart flutter_wwdc_tests.dart diff --old /Applications/Xcode_15.4.app',
+    );
     return;
   }
 
@@ -209,11 +251,21 @@ Future<void> runXcodeDiff({
   final newDevDir = resolveDeveloperDir(newPath);
 
   if (oldPath != null && oldDevDir == null) {
-    stdout.writeln(colorize('Error: Old Xcode path does not exist or is not a valid directory: $oldPath', ansiRed));
+    stdout.writeln(
+      colorize(
+        'Error: Old Xcode path does not exist or is not a valid directory: $oldPath',
+        ansiRed,
+      ),
+    );
     return;
   }
   if (newPath != null && newDevDir == null) {
-    stdout.writeln(colorize('Error: New Xcode path does not exist or is not a valid directory: $newPath', ansiRed));
+    stdout.writeln(
+      colorize(
+        'Error: New Xcode path does not exist or is not a valid directory: $newPath',
+        ansiRed,
+      ),
+    );
     return;
   }
 
@@ -228,15 +280,31 @@ Future<void> runXcodeDiff({
     toolsToRun.add(tool);
   }
 
-  stdout.writeln(colorize('Comparing Xcode command line tools help statements...', ansiBold));
-  stdout.writeln('  Old (Before): ${oldPath ?? 'Active Xcode (System Default)'}');
-  stdout.writeln('  New (After) : ${newPath ?? 'Active Xcode (System Default)'}');
+  stdout.writeln(
+    colorize('Comparing Xcode command line tools help statements...', ansiBold),
+  );
+  stdout.writeln(
+    '  Old (Before): ${oldPath ?? 'Active Xcode (System Default)'}',
+  );
+  stdout.writeln(
+    '  New (After) : ${newPath ?? 'Active Xcode (System Default)'}',
+  );
   stdout.writeln('');
 
   for (final tool in toolsToRun) {
-    stdout.writeln(colorize('========================================================================', ansiCyan));
+    stdout.writeln(
+      colorize(
+        '========================================================================',
+        ansiCyan,
+      ),
+    );
     stdout.writeln(colorize(' Tool: ${tool.name}', ansiBold + ansiYellow));
-    stdout.writeln(colorize('========================================================================', ansiCyan));
+    stdout.writeln(
+      colorize(
+        '========================================================================',
+        ansiCyan,
+      ),
+    );
 
     if (verbose) {
       stdout.writeln('Running help command for ${tool.name}...');
@@ -244,6 +312,20 @@ Future<void> runXcodeDiff({
 
     final oldOutput = await getHelpOutput(oldDevDir, tool);
     final newOutput = await getHelpOutput(newDevDir, tool);
+
+    final oldXcodeVersion = await getXcodeVersion(oldDevDir);
+    final newXcodeVersion = await getXcodeVersion(newDevDir);
+    final oldFile = File('help/$oldXcodeVersion/${tool.name}.txt');
+    if (!oldFile.existsSync()) {
+      oldFile.createSync(recursive: true);
+      oldFile.writeAsStringSync(oldOutput);
+    }
+
+    final newFile = File('help/$newXcodeVersion/${tool.name}.txt');
+    if (!newFile.existsSync()) {
+      newFile.createSync(recursive: true);
+      newFile.writeAsStringSync(newOutput);
+    }
 
     if (verbose) {
       stdout.writeln('Old output length: ${oldOutput.length} characters');
@@ -257,7 +339,9 @@ Future<void> runXcodeDiff({
     final formattedDiff = formatUnifiedDiff(diffs);
 
     if (formattedDiff.trim() == 'No differences found.') {
-      stdout.writeln(colorize('No differences found in help statement.', ansiGreen));
+      stdout.writeln(
+        colorize('No differences found in help statement.', ansiGreen),
+      );
     } else {
       stdout.write(formattedDiff);
     }
