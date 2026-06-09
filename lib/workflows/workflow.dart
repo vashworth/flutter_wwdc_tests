@@ -3,21 +3,71 @@ import 'dart:io';
 
 import 'package:flutter_wwdc_tests/workflows/device.dart';
 
+const String ansiBlue = '\x1B[34m';
+const String ansiReset = '\x1B[0m';
+
+String colorize(String text, String colorCode) {
+  if (stdout.supportsAnsiEscapes) {
+    return '$colorCode$text$ansiReset';
+  }
+  return text;
+}
+
 enum WorkflowIdentifier {
   all('All', true),
   doctor('"flutter doctor"', false),
   devices('"flutter devices"', false),
   iosRunWithNewApp('"flutter run" with a newly created iOS app', true),
-  iosBuildInstallWithNewApp('"flutter build" and "flutter install" with a newly created iOS app', true),
+  iosBuildInstallWithNewApp(
+    '"flutter build" and "flutter install" with a newly created iOS app',
+    true,
+  ),
   iosAttachWithNewApp('"flutter attach" with a newly created iOS app', true),
   iosBuildWithNewAppCocoaPods(
-    '"flutter build" with a newly created iOS app with a CocoaPods-only plugin', false
+    '"flutter build" with a newly created iOS app with a CocoaPods-only plugin',
+    false,
   ),
   iosBuildWithNewAppSwiftPM(
-    '"flutter build" with a newly created iOS app with a SwiftPM plugin', false
+    '"flutter build" with a newly created iOS app with a SwiftPM plugin',
+    false,
   ),
   iosBuildWithNewAppCocoaPodsSwiftPM(
-    '"flutter build" with a newly created iOS app with a CocoaPods and SwiftPM plugin', false
+    '"flutter build" with a newly created iOS app with a CocoaPods and SwiftPM plugin',
+    false,
+  ),
+  iosRunWithFlutterGallery('"flutter run" with flutter_gallery iOS app', true),
+  iosBuildInstallWithFlutterGallery(
+    '"flutter build" and "flutter install" with flutter_gallery iOS app',
+    true,
+  ),
+  iosAttachWithFlutterGallery(
+    '"flutter attach" with flutter_gallery iOS app',
+    true,
+  ),
+  macosRunWithNewApp('"flutter run" with a newly created macOS app', false),
+  macosAttachWithNewApp(
+    '"flutter attach" with a newly created macOS app',
+    false,
+  ),
+  macosBuildWithNewAppCocoaPods(
+    '"flutter build" with a newly created macOS app with a CocoaPods-only plugin',
+    false,
+  ),
+  macosBuildWithNewAppSwiftPM(
+    '"flutter build" with a newly created macOS app with a SwiftPM plugin',
+    false,
+  ),
+  macosBuildWithNewAppCocoaPodsSwiftPM(
+    '"flutter build" with a newly created macOS app with a CocoaPods and SwiftPM plugin',
+    false,
+  ),
+  macosRunWithFlutterGallery(
+    '"flutter run" with flutter_gallery macOS app',
+    false,
+  ),
+  macosAttachWithFlutterGallery(
+    '"flutter attach" with flutter_gallery macOS app',
+    false,
   );
 
   const WorkflowIdentifier(this.displayName, this.requiresDevice);
@@ -51,12 +101,30 @@ abstract class Workflow {
 
   void start() {
     clearScreen();
-    stdout.write('====== Running ${identifier.displayName} ======\n\n');
+    stdout.write('\n\n====== Running ${identifier.displayName} ======\n\n');
   }
 
-  void end(String outputFile) {
+  Future<void> end(String outputFile) async {
     stdout.write('\n====== ${identifier.displayName} complete ======\n\n');
     stdout.write('Output saved to: $outputFile\n\n');
+  }
+
+  void printToFileAndStdout(IOSink fileSink, String text) {
+    stdout.write(text);
+    fileSink.write(text);
+  }
+
+  Future<void> cleanup({String? uninstallAppPath}) async {
+    Process.runSync('killall', ['Xcode']);
+    if (uninstallAppPath != null) {
+      stdout.write('\n 👉 Uninstalling app\n\n');
+      Process.runSync('flutter', [
+        'install',
+        '--uninstall-only',
+        '-d',
+        device!.id,
+      ], workingDirectory: uninstallAppPath);
+    }
   }
 
   Future<bool> respondsYes() async {
@@ -79,8 +147,8 @@ abstract class Workflow {
   Future<bool> checkIn({
     String question = 'Does everything look correct? (y/n) ',
   }) async {
-    stdout.write('\n==== Check In ====\n\n');
-    stdout.write(question);
+    stdout.write('\n${colorize('==== Check In ====', ansiBlue)}\n\n');
+    stdout.write(colorize(question, ansiBlue));
     final response = await respondsYes();
     clearCurrentLine();
     clearPreviousLine();
@@ -146,4 +214,3 @@ abstract class Workflow {
     return process;
   }
 }
-

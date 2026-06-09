@@ -42,10 +42,19 @@ class AllWorkflow extends Workflow {
 
   @override
   void display(WorkflowResult result) {
+    final xcodeVersion = Process.runSync('xcrun', ['xcodebuild', '-version']);
+    final xcodeVersionOutput = xcodeVersion.stdout.toString().trim().split('\n').join(', ');
+
+    final devices = Process.runSync('flutter', ['devices']);
+    final deviceOutput = devices.stdout.toString().trim().split('\n').where((line) => line.contains(device!.id));
+
     stdout.write('\n====== Summary ======\n\n');
     for (final (workflow, result) in results) {
       print('${result.leadingBox} ${workflow.displayName}');
     }
+
+    print('\n\nXcode version: $xcodeVersionOutput');
+    print('Device: $deviceOutput');
   }
 }
 
@@ -77,5 +86,25 @@ Workflow createWorkflow({
       IosBuildWithNewAppSwiftPMWorkflow(keystrokes: keystrokes),
     WorkflowIdentifier.iosBuildWithNewAppCocoaPodsSwiftPM =>
       IosBuildWithNewAppCocoaPodsSwiftPMWorkflow(keystrokes: keystrokes),
+    WorkflowIdentifier.iosRunWithFlutterGallery =>
+      IosRunWithFlutterGalleryWorkflow(keystrokes: keystrokes, device: device),
+    WorkflowIdentifier.iosBuildInstallWithFlutterGallery =>
+      IosBuildInstallWithFlutterGalleryWorkflow(keystrokes: keystrokes, device: device),
+    WorkflowIdentifier.iosAttachWithFlutterGallery =>
+      IosAttachWithFlutterGalleryWorkflow(keystrokes: keystrokes, device: device),
+    WorkflowIdentifier.macosRunWithNewApp =>
+      MacosRunWithNewAppWorkflow(keystrokes: keystrokes),
+    WorkflowIdentifier.macosAttachWithNewApp =>
+      MacosAttachWithNewAppWorkflow(keystrokes: keystrokes),
+    WorkflowIdentifier.macosBuildWithNewAppCocoaPods =>
+      MacosBuildWithNewAppCocoaPodsWorkflow(keystrokes: keystrokes),
+    WorkflowIdentifier.macosBuildWithNewAppSwiftPM =>
+      MacosBuildWithNewAppSwiftPMWorkflow(keystrokes: keystrokes),
+    WorkflowIdentifier.macosBuildWithNewAppCocoaPodsSwiftPM =>
+      MacosBuildWithNewAppCocoaPodsSwiftPMWorkflow(keystrokes: keystrokes),
+    WorkflowIdentifier.macosRunWithFlutterGallery =>
+      MacosRunWithFlutterGalleryWorkflow(keystrokes: keystrokes),
+    WorkflowIdentifier.macosAttachWithFlutterGallery =>
+      MacosAttachWithFlutterGalleryWorkflow(keystrokes: keystrokes),
   };
 }

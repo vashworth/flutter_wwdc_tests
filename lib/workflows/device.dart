@@ -7,6 +7,10 @@ class WorkflowDevice {
   final DeviceType deviceType;
 
   static Future<WorkflowDevice> fromId(String id) async {
+    if (id == 'macos') {
+      return const WorkflowDevice(id: 'macos', deviceType: DeviceType.macos);
+    }
+
     final physicalDevicesResult = await Process.run('xcrun', [
       'devicectl',
       'list',
@@ -32,4 +36,4 @@ class WorkflowDevice {
   }
 }
 
-enum DeviceType { physical, simulator }
+enum DeviceType { physical, simulator, macos }
