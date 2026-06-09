@@ -1,0 +1,53 @@
+OVERVIEW: Update the DDIs installed on the host.
+
+This command updates the set of DDIs installed on the host (in
+/Library/Developer/DeveloperDiskImages). By default the DDIs from the selected
+Xcode are used to update the host. The user can provide a directory of DDIs to
+use instead via the --source-dir flag.
+
+USAGE: devicectl manage ddis update [--source-dir <source-dir> ...] [--clean] [--no-clean] [--include-coredevice] [--no-include-coredevice] [--include-xcode] [--no-include-xcode] [--verbose] [--quiet] [--timeout <seconds>] [--json-output <path>] [--log-output <path>]
+
+COMMAND OPTIONS:
+  --source-dir <source-dir>
+                          Additional absolute path to the directory containing
+                          DDIs to install.
+        Multiple source directories can be provided by passing in the option
+        multiple times.
+  --clean/--no-clean      Clean out /Library/Developer/DeveloperDiskImages
+                          before updating DDIs (default: --no-clean)
+        If set, devicectl will remove /Library/Developer/DeveloperDiskImages
+        and replace it with an empty directory before updating the DDIs on the
+        host.
+  --include-coredevice/--no-include-coredevice
+                          Include DDIs from
+                          /Library/Developer/CoreDevice/CandidateDDIs as
+                          candidate DDIs to consider when updating. (default:
+                          --include-coredevice)
+        If set, devicectl will include
+        /Library/Developer/CoreDevice/CandidateDDIs in the set of DDIs to
+        consider when updating. By default, this directory is included.
+  --include-xcode/--no-include-xcode
+                          Include DDIs from the selected Xcode.app (if present)
+                          as candidate DDIs to consider when updating.
+                          (default: --include-xcode)
+        If set, devicectl will include DDIs present in the selected Xcode.app
+        (if present) in the set of DDIs to consider when updating. By default,
+        DDIs are included from the selected Xcode.
+
+OUTPUT OPTIONS:
+  -v, --verbose           If given, provide more logging output than normal.
+  -q, --quiet             If given, output will include only errors.
+  -t, --timeout <seconds> The overall command timeout in seconds. If this limit
+                          is exceeded the command is abandoned as a failure.
+  -j, --json-output <path>
+                          An optional path to write a JSON file with command
+                          results.
+        Note: JSON output to a user-provided file on disk is the ONLY supported
+        interface for scripts/programs to consume command output.
+  -l, --log-output <path> An optional path to write all logging otherwise
+                          passed to stdout/stderr.
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

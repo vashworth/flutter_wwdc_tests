@@ -1,0 +1,25 @@
+OVERVIEW: Removes any developer disk images installed on the host.
+
+This command cleans out any developer disk images installed on the host (in
+/Library/Developer/DeveloperDiskImages) are removed. --no-library or --no-user
+can be passed in to skip cleaning the respective directories.
+
+USAGE: devicectl manage ddis clean [--verbose] [--quiet] [--timeout <seconds>] [--json-output <path>] [--log-output <path>]
+
+OUTPUT OPTIONS:
+  -v, --verbose           If given, provide more logging output than normal.
+  -q, --quiet             If given, output will include only errors.
+  -t, --timeout <seconds> The overall command timeout in seconds. If this limit
+                          is exceeded the command is abandoned as a failure.
+  -j, --json-output <path>
+                          An optional path to write a JSON file with command
+                          results.
+        Note: JSON output to a user-provided file on disk is the ONLY supported
+        interface for scripts/programs to consume command output.
+  -l, --log-output <path> An optional path to write all logging otherwise
+                          passed to stdout/stderr.
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

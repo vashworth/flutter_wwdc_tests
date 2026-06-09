@@ -1,0 +1,2 @@
+Upgrade a device to a newer runtime.
+Usage: simctl upgrade <device> <runtime id>

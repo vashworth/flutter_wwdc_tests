@@ -1,0 +1,8 @@
+enable or disable verbose logging for a device
+Usage: simctl logverbose [<device>] (enable | disable)
+	<device>         The device. If not provided all booted devices are affected.
+	enable           Enables verbose logging
+	disable          Disables verbose logging
+
+NOTE: You may need to reboot the affected device before logging changes will be effective.
+

@@ -1,0 +1,65 @@
+OVERVIEW: Gather diagnostic information for debugging or filing bug reports.
+
+This command gathers diagnostic information from the local system and connected
+devices that have a mounted Developer Disk Image (DDI).
+
+By default this command will wait for 3600 seconds before exiting. You can
+override this by providing a different --timeout value.
+
+If you are running this command to generate diagnostics for a Feedback
+Assistant report, you can provide better logging by installing CoreDevice's
+CoreDeviceHostLogging profile (located at
+/Library/Developer/PrivateFrameworks/CoreDevice.framework/Resources/CoreDeviceHostLogging.mobileconfig).
+To install the profile either double-click on
+CoreDeviceHostLogging.mobileconfig in Finder or go to System Settings->Privacy
+& Security->Profile and add the profile directly.
+
+USAGE: devicectl diagnose <options>
+
+DEVICE OPTIONS:
+  -d, --devices <uuid|ecid|udid|name>
+                          The identifiers, ECIDs, UDIDs, or names of the
+                          devices. If not specified, all known devices are
+                          used. For multiple devices, supply this option
+                          multiple times, once for each device.”
+
+COMMAND OPTIONS:
+  -b, --finder/--no-finder
+                          Do not show the resulting archive in Finder upon
+                          completion. Default is to show the archive in Finder
+                          if the current user is controlling the Aqua console
+                          session. (default: --finder)
+  -k, --keep-temp-dir     Keep the temporary directory after archiving. Default
+                          is to delete the directory once the archive has been
+                          created.
+  -a, --archive-destination <path>
+                          The path for the final ZIP archive. By default the
+                          archive is placed at
+                          '/tmp/devicectl_diagnose_<timestamp>.zip'. This is
+                          ignored if --createRadar is passed in (since no
+                          archive is created).
+  --archive/--no-archive  Do not create an archive, leave the collected files
+                          uncompressed. (default: --archive)
+  --include-host-sysdiagnose/--no-include-host-sysdiagnose
+                          When running the command, include the host
+                          sysdiagnose collection, which may increase
+                          diagnostics collection time. (default:
+                          --include-host-sysdiagnose)
+
+OUTPUT OPTIONS:
+  -v, --verbose           If given, provide more logging output than normal.
+  -q, --quiet             If given, output will include only errors.
+  -t, --timeout <seconds> The overall command timeout in seconds. If this limit
+                          is exceeded the command is abandoned as a failure.
+  -j, --json-output <path>
+                          An optional path to write a JSON file with command
+                          results.
+        Note: JSON output to a user-provided file on disk is the ONLY supported
+        interface for scripts/programs to consume command output.
+  -l, --log-output <path> An optional path to write all logging otherwise
+                          passed to stdout/stderr.
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

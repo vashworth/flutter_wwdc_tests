@@ -1,0 +1,5 @@
+Delete specified devices, unavailable devices, or all devices.
+Usage: simctl delete <device> [... <device n>] | unavailable | all
+
+Specifying unavailable will delete devices that are not supported by the current Xcode SDK.
+

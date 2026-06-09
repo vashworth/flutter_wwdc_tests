@@ -1,0 +1,2 @@
+Show the installed applications.
+Usage: simctl listapps <device>

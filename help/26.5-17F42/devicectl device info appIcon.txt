@@ -1,0 +1,69 @@
+OVERVIEW: Request app icon generation from this device.
+
+This command searches for an app installed on this device and requests for its
+icon to be generated. You can hint to the device that you want a certain size
+and scale using --height, --width, and --scale options, but only supported
+sizes will be returned, so you may end up getting a different size or scale
+than what you requested. By default, we do not allow placeholder icons to be
+returned.
+
+USAGE: devicectl device info appIcon [<options>] --device <uuid|ecid|serial_number|udid|name|dns_name>
+
+DEVICE OPTIONS:
+  -d, --device <uuid|ecid|serial_number|udid|name|dns_name>
+                          The identifier, ECID, serial number, UDID,
+                          user-provided name, or DNS name of the device.
+
+COMMAND OPTIONS:
+  --app-bundle-id <app bundle identifier>
+                          Look for app icon information with the given
+                          application bundle identifier on device.
+        Note: If both app-bundle-id and app-path are provided, only app-path
+        will be used.
+  --app-path <app path>   Look for app icon information at the given
+                          application path on device.
+        Note: If both app-bundle-id and app-path are provided, only app-path
+        will be used.
+  --allow-placeholder <allow placeholder>
+                          Allow placeholder icons to be generated. (default:
+                          false)
+        Note: Passing `true` will allow placeholder icons to be returned.
+        Allowing placeholder icons will ensure no I/O is done on device. By
+        default we do not allow placeholder icons.
+  --width <width>         Request app icon generation with the specified width.
+                          Since the underlying OS will only return icons in
+                          supported sizes, thie request may not be honored. By
+                          default the icon is returned using the default
+                          upported width for the platform (usually 1024).
+                          (default: 0.0)
+  --height <height>       Request app icon generation with the specified
+                          height. Since the underlying OS will only return
+                          icons in supported sizes, thie request may not be
+                          honored. By default the icon is returned using the
+                          supported height for the platform (usually 1024).
+                          (default: 0.0)
+  --scale <scale>         Request app icon generation with the specified scale.
+                          Since the underlying OS will only return icons in
+                          supported sizes, thie request may not be honored.
+                          Default: 1.0. (default: 1.0)
+  --destination <destination>
+                          Write the image (in png format) to the provided file
+                          on the host device.
+
+OUTPUT OPTIONS:
+  -v, --verbose           If given, provide more logging output than normal.
+  -q, --quiet             If given, output will include only errors.
+  -t, --timeout <seconds> The overall command timeout in seconds. If this limit
+                          is exceeded the command is abandoned as a failure.
+  -j, --json-output <path>
+                          An optional path to write a JSON file with command
+                          results.
+        Note: JSON output to a user-provided file on disk is the ONLY supported
+        interface for scripts/programs to consume command output.
+  -l, --log-output <path> An optional path to write all logging otherwise
+                          passed to stdout/stderr.
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

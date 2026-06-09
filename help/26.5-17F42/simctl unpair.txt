@@ -1,0 +1,2 @@
+Unpair a watch and phone pair.
+Usage: simctl unpair <pair UUID>

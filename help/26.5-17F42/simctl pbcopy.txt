@@ -1,0 +1,2 @@
+Copy standard input onto the device pasteboard.
+Usage: simctl pbcopy [-v] <device>

@@ -1,0 +1,2 @@
+Install an app on a device.
+Usage: simctl install <device> <path>

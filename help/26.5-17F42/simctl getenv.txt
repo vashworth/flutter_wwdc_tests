@@ -1,0 +1,2 @@
+Print an environment variable from a running device.
+Usage: simctl getenv <device> <variable name>

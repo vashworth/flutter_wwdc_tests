@@ -1,0 +1,2 @@
+Set a given pair as active.
+Usage: simctl pair_activate <pair>

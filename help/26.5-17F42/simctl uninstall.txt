@@ -1,0 +1,2 @@
+Uninstall an app from a device.
+Usage: simctl uninstall <device> <app bundle identifier>

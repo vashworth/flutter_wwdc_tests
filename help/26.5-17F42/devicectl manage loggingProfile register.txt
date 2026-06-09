@@ -1,0 +1,28 @@
+OVERVIEW: Registers the Core Device logging profile on your Mac and optionally
+opens System Settings.
+
+Registers a special logging profile on your Mac which allows Core Device to log
+all of the data it collects. This profile is useful if you want to collect data
+for debugging purposes or for filing feedback reports, and the profile can be
+uninstalled at any time. After the logging profile is registered, you must
+activate it in System Settings.
+
+USAGE: devicectl manage loggingProfile register [--verbose] [--quiet] [--timeout <seconds>] [--json-output <path>] [--log-output <path>]
+
+OUTPUT OPTIONS:
+  -v, --verbose           If given, provide more logging output than normal.
+  -q, --quiet             If given, output will include only errors.
+  -t, --timeout <seconds> The overall command timeout in seconds. If this limit
+                          is exceeded the command is abandoned as a failure.
+  -j, --json-output <path>
+                          An optional path to write a JSON file with command
+                          results.
+        Note: JSON output to a user-provided file on disk is the ONLY supported
+        interface for scripts/programs to consume command output.
+  -l, --log-output <path> An optional path to write all logging otherwise
+                          passed to stdout/stderr.
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

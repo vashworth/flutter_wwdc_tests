@@ -1,0 +1,9 @@
+Provides utility when working with personalization manifests
+Usage: simctl personalization <action> [arguments]
+    personalize <identifier> - Personalizes the specified runtime generating a new personalization manifest.
+    remove-manifest <filename> - Removes the specified personalization manifest file from /Library/Developer/CoreSimulator/Cryptex/Personalization
+    remove-all-manifests - Removes all of the personalization manifests from /Library/Developer/CoreSimulator/Cryptex/Personalization
+    remove-personalization <id> - Removes the personalization for the runtime and remounts it.
+    revoke-manifests - Revokes personalization manifests requiring all runtime cryptex mounts to be re-personalized.
+    scan-and-personalize - Scans for any simulator runtimes that may need to have their personalization manifests updated, updates them, and remounts them as a cryptex.
+

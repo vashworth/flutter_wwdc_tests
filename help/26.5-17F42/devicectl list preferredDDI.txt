@@ -1,0 +1,30 @@
+OVERVIEW: List the DDI that CoreDevice will use for a given platform.
+
+This command allows the user to see what Developer Disk Image (DDI) would be
+used for a given platform. If no usable DDI is available, this command will
+return the best DDI available, even though it is unusable.
+
+USAGE: devicectl list preferredDDI [--platform <platform>] [--verbose] [--quiet] [--timeout <seconds>] [--json-output <path>] [--log-output <path>]
+
+COMMAND OPTIONS:
+  --platform <platform>   The device platform of the requested DDI.
+        If this is not provided, DDIs will be shown for all supported
+        platforms. Examples: iOS, watchOS
+
+OUTPUT OPTIONS:
+  -v, --verbose           If given, provide more logging output than normal.
+  -q, --quiet             If given, output will include only errors.
+  -t, --timeout <seconds> The overall command timeout in seconds. If this limit
+                          is exceeded the command is abandoned as a failure.
+  -j, --json-output <path>
+                          An optional path to write a JSON file with command
+                          results.
+        Note: JSON output to a user-provided file on disk is the ONLY supported
+        interface for scripts/programs to consume command output.
+  -l, --log-output <path> An optional path to write all logging otherwise
+                          passed to stdout/stderr.
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

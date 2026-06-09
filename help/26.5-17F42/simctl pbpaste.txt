@@ -1,0 +1,2 @@
+Print the contents of the device's pasteboard to standard output.
+Usage: simctl pbpaste [-v] <device>

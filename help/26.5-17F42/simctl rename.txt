@@ -1,0 +1,2 @@
+Rename a device.
+Usage: simctl rename <device> <name>
